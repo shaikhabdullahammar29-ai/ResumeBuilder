@@ -1,0 +1,309 @@
+﻿@{
+    ViewData["Title"] = "Resume Builder";
+}
+
+<div class="builder-page">
+
+    <!-- LEFT SIDE: EDITOR -->
+    <aside class="editor-panel">
+
+        <div class="editor-header">
+            <h1>Build Your Resume</h1>
+            <p>Enter your details and create your professional resume.</p>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <h2>Personal Information</h2>
+                <span>01</span>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="input-box">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="e.g. Ammar Shaikh">
+                </div>
+
+                <div class="input-box">
+                    <label>Job Title</label>
+                    <input type="text" id="jobTitle"
+                           placeholder="e.g. Web Developer">
+                </div>
+
+                <div class="input-box">
+                    <label>Email</label>
+                    <input type="email" id="email"
+                           placeholder="you@example.com">
+                </div>
+
+                <div class="input-box">
+                    <label>Phone</label>
+                    <input type="text" id="phone"
+                           placeholder="+91 00000 00000">
+                </div>
+
+                <div class="input-box">
+                    <label>Location</label>
+                    <input type="text" id="location"
+                           placeholder="City, Country">
+                </div>
+
+                <div class="input-box">
+                    <label>LinkedIn</label>
+                    <input type="text" id="linkedin"
+                           placeholder="linkedin.com/in/username">
+                </div>
+
+                <div class="input-box">
+                    <label>GitHub</label>
+                    <input type="text" id="github"
+                           placeholder="github.com/username">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <h2>Professional Summary</h2>
+                <span>02</span>
+            </div>
+
+            <div class="input-box">
+                <label>Summary</label>
+
+                <textarea id="summary"
+                          rows="5"
+                          placeholder="Write a short professional summary..."></textarea>
+            </div>
+
+        </div>
+
+
+        <!-- SKILLS -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <h2>Skills</h2>
+                <span>03</span>
+            </div>
+
+            <div class="input-box">
+
+                <label>Skills</label>
+
+                <input type="text"
+                       id="skills"
+                       placeholder="HTML, CSS, JavaScript, C#, SQL">
+
+                <small>Separate skills with commas.</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPERIENCE -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <h2>Work Experience</h2>
+                <span>04</span>
+            </div>
+
+            <div id="experienceContainer"></div>
+
+            <button type="button" class="add-button" id="addExperience">
+                + Add Experience
+            </button>
+
+        </div>
+
+
+        <!-- EDUCATION -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <h2>Education</h2>
+                <span>05</span>
+            </div>
+
+            <div id="educationContainer"></div>
+
+            <button type="button"
+                    class="add-button"
+                    id="addEducation">
+                + Add Education
+            </button>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <h2>Projects</h2>
+                <span>06</span>
+            </div>
+
+            <div id="projectContainer"></div>
+
+            <button type="button"
+                    class="add-button"
+                    id="addProject">
+                + Add Project
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT SIDE: LIVE PREVIEW -->
+    <main class="preview-panel">
+
+        <div class="preview-header">
+            <div>
+                <span>LIVE PREVIEW</span>
+                <h2>Your Resume</h2>
+            </div>
+
+            <button type="button"
+                    class="download-button"
+                    id="downloadPdf">
+                Download PDF
+            </button>
+        </div>
+
+
+        <!-- A4 RESUME -->
+        <div class="resume-container">
+
+            <div class="resume-paper">
+
+                <header class="resume-header">
+
+                    <h1 id="previewName">YOUR NAME</h1>
+
+                    <h2 id="previewJob">
+                        Professional Title
+                    </h2>
+
+                    <div class="contact-row">
+
+                        <span id="previewEmail">
+                            email@example.com
+                        </span>
+
+                        <span id="previewPhone">
+                            +91 00000 00000
+                        </span>
+
+                        <span id="previewLocation">
+                            City, Country
+                        </span>
+
+                        <a id="previewLinkedin"
+                           href="#"
+                           target="_blank">
+                            LinkedIn
+                        </a>
+
+                        <a id="previewGithub"
+                           href="#"
+                           target="_blank">
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </header>
+
+
+                <section class="resume-section">
+
+                    <h3>PROFESSIONAL SUMMARY</h3>
+
+                    <p id="previewSummary">
+                        Your professional summary will appear here.
+                    </p>
+
+                </section>
+
+
+                <section class="resume-section">
+
+                    <h3>SKILLS</h3>
+
+                    <div id="previewSkills" class="skills-list">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+
+                    </div>
+
+                </section>
+
+
+                <section class="resume-section" id="experiencePreviewSection">
+
+                    <h3>WORK EXPERIENCE</h3>
+
+                    <div id="experiencePreview">
+
+                        <p class="empty-text">
+                            Add your work experience.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <section class="resume-section">
+
+                    <h3>EDUCATION</h3>
+
+                    <div id="educationPreview">
+
+                        <p class="empty-text">
+                            Add your education.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <section class="resume-section">
+
+                    <h3>PROJECTS</h3>
+
+                    <div id="projectPreview">
+
+                        <p class="empty-text">
+                            Add your projects.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>    <script src="~/js/resume-builder.js"></script>
+</div>
